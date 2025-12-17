@@ -1,20 +1,26 @@
 "use client";
-import { userStore } from "@/store/user";
+
+import { useUserStore } from "@/stores/user-store";
 
 export default function Home() {
-  const user = userStore((state: any) => state.user);
-  const updateUser = userStore((state: any) => state.updateUser);
-  const sub = userStore.subscribe(console.log);
+  const { user, update } = useUserStore();
+  const handleUpdateUser = () => {
+    console.log("user data changed");
+    const user = {
+      id: 3,
+      name: "Dipu",
+      email: "dipushresth@getMaxListeners.com",
+    };
+    update(user);
+  };
+
   return (
-    <main className="flex gap-2 m-4">
-      <p>{user.full_name} </p>
-      <input
-        className="border"
-        type="text"
-        onChange={(e: any) => {
-          updateUser({ full_name: e.target.value });
-        }}
-      />
+    <main className="flex gap-2 m-4 min-h-screen flex-col items-center p-24">
+      <h2>Zustand State management</h2>
+      <p>User:{JSON.stringify(user)}</p>
+      <button className="bg-blue-400 p-2 rounded-sm" onClick={handleUpdateUser}>
+        Get Update
+      </button>
     </main>
   );
 }
